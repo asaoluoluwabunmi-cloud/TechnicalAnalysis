@@ -1,0 +1,18 @@
+# Student: Oluwabunmi | BDA400 | Assignment 5
+for (f in c("sma","ema","macd","stdev","linreg","rsi","stoch_rsi","crossover","crossunder")) source(paste0("Oluwabunmi_BDA400_A05_", f,".R"))
+# Expected values are independent small examples.
+stopifnot(isTRUE(all.equal(sma(c(1,2,3,4),2),c(1.5,2.5,3.5))))
+stopifnot(isTRUE(all.equal(ema(c(2,4,6),3),c(2,3,4.5))))
+m <- macd(c(2,4,6),1,3,1)
+stopifnot(isTRUE(all.equal(m$macd_line,c(0,1,1.5))), all(m$histogram==0))
+stopifnot(isTRUE(all.equal(stdev(c(1,3)),1)))
+l <- linreg(c(2,4,6),3,0)
+stopifnot(isTRUE(all.equal(l$slope,2)), isTRUE(all.equal(l$intercept,0)))
+stopifnot(identical(rsi(1:5,2),c(NA_real_,NA_real_,100,100,100)))
+s <- stoch_rsi(c(1,2,1,3,2,4),1,1,1)
+stopifnot(isTRUE(all.equal(s$k_line,c(NA_real_,1,0,1,0,1))), identical(s$k_line,s$d_line))
+stopifnot(identical(crossover(c(1,3,1),c(2,2,2)),c("None","Up","Down")))
+stopifnot(identical(crossunder(c(1,3,1),c(2,2,2)),c("None","False","True")))
+stopifnot(all(is.na(rsi(1:3,14))), all(is.na(stoch_rsi(1:10,14,3,3)$k_line)))
+stopifnot(inherits(try(sma(1:2,3),silent=TRUE),"try-error"))
+cat("All indicator checks passed.\n")
